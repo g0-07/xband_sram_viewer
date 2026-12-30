@@ -1,5 +1,7 @@
-# Builds the self-contained Windows executable and attaches it to a release.
-# Runs when a release is published; can also be started by hand from the Actions tab.
+# Builds the Windows executable and attaches it to a release.
+# Framework-dependent single file: small exe, needs the .NET 8 Desktop Runtime
+# (Windows offers the download on first start if it is missing).
+# Runs when a release is published; started by hand it re-attaches the exe to the latest release.
 name: Release build
 
 on:
@@ -20,17 +22,21 @@ jobs:
           dotnet-version: 8.0.x
       - name: Publish
         shell: pwsh
-        run: dotnet publish "XBAND SRAM Viewer/XBAND SRAM Viewer.vbproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+        run: dotnet publish "XBAND SRAM Viewer/XBAND SRAM Viewer.vbproj" -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=false -o publish
       - name: Rename
         shell: pwsh
-        run: Copy-Item "publish/XBAND SRAM Viewer.exe" "sram_viewer_for_xband.exe"
+        run: |
+          Copy-Item "publish/XBAND SRAM Viewer.exe" "sram_viewer_for_xband.exe"
+          Get-Item sram_viewer_for_xband.exe | Select-Object Name, Length
       - uses: actions/upload-artifact@v4
         with:
           name: sram_viewer_for_xband
           path: sram_viewer_for_xband.exe
       - name: Attach to release
-        if: github.event_name == 'release'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" sram_viewer_for_xband.exe --clobber
+        run: |
+          $tag = "${{ github.event.release.tag_name }}"
+          if (-not $tag) { $tag = gh release view --repo "${{ github.repository }}" --json tagName -q .tagName }
+          gh release upload $tag sram_viewer_for_xband.exe --clobber --repo "${{ github.repository }}"
