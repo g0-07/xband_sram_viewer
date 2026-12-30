@@ -2,7 +2,7 @@
 
 Public Class SramViewerForm
 
-    Private Const applicationName As String = "XBAND SRAM Viewer"
+    Private Const applicationName As String = "SRAM Viewer for XBAND"
     Private gamePatchBinary As New Dictionary(Of Integer, Byte())
 
     Private Sub LoadSram(filename As String)
