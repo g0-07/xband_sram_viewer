@@ -88,7 +88,7 @@ Partial Class SramViewerForm
         Me.Controls.Add(Me.SramTreeView)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "SramViewerForm"
-        Me.Text = "XBAND SRAM Viewer"
+        Me.Text = "SRAM Viewer for XBAND"
         Me.ContextMenu.ResumeLayout(False)
         Me.ResumeLayout(False)
 
