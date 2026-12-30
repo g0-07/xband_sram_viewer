@@ -2,7 +2,7 @@
 
 A small Windows tool to inspect an XBAND SRAM dump and export an existing game patch from it.
 
-![image](https://user-images.githubusercontent.com/37120278/167309041-eb3d8f21-9547-4b8c-9245-d5d39f42b447.png)
+![SRAM Viewer for XBAND](https://github.com/user-attachments/assets/84ff5c19-b20e-4212-a917-b54489d90311)
 
 ## Download
 
