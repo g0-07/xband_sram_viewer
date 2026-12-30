@@ -1,0 +1,36 @@
+# Builds the self-contained Windows executable and attaches it to a release.
+# Runs when a release is published; can also be started by hand from the Actions tab.
+name: Release build
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish
+        shell: pwsh
+        run: dotnet publish "XBAND SRAM Viewer/XBAND SRAM Viewer.vbproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - name: Rename
+        shell: pwsh
+        run: Copy-Item "publish/XBAND SRAM Viewer.exe" "sram_viewer_for_xband.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sram_viewer_for_xband
+          path: sram_viewer_for_xband.exe
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" sram_viewer_for_xband.exe --clobber
