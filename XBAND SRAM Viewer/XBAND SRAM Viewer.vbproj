@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net5.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <RootNamespace>XBAND_SRAM_Viewer</RootNamespace>
     <StartupObject>XBAND_SRAM_Viewer.SramViewerForm</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
